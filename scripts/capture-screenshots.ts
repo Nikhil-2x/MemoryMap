@@ -57,7 +57,12 @@ const SHOTS: Shot[] = [
       await page.waitForTimeout(500);
     },
   },
-  { name: 'memories', path: '/memories' },
+  {
+    name: 'memories',
+    path: '/memories',
+    // Suggestions arrive after the saved memories, and their thumbnails later still.
+    prepare: (page) => page.waitForTimeout(2500),
+  },
   {
     name: 'memory-suggestions',
     path: '/memories',
