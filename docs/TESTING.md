@@ -60,6 +60,12 @@ Run them on their own. They draw maps in software, and the load can make other t
 
 An automated scan finds only some accessibility problems. It does not replace a screen reader test.
 
+### Clean installation
+
+The repository was cloned into an empty folder and installed with `npm ci`. Lint, types, build and all 134
+unit, client and integration tests passed there. The seed script and the production server also ran from a
+new `.env`. The clone used a MongoDB server that was already running.
+
 ## Bugs found during verification
 
 | Bug                                                     | Found by                      | Cause and fix                                                                                                                                                                |
