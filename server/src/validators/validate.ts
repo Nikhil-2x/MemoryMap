@@ -1,4 +1,4 @@
-import type { z } from 'zod';
+import type * as z from 'zod';
 import { AppError } from '../utils/errors';
 
 /** Parses untrusted input. The controller receives typed, normalised values. */

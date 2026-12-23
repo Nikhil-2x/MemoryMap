@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod';
 import {
   GROUPING_DEFAULTS,
   MAX_MEMORIES_PER_MERGE,
