@@ -27,11 +27,12 @@
     "seed": "tsx scripts/seed.ts",
     "demo:assets": "tsx scripts/generate-demo-assets.ts",
     "verify:workflows": "tsx scripts/verify-workflows.ts",
-    "licenses": "tsx scripts/list-licenses.ts"
+    "screenshots": "tsx scripts/capture-screenshots.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^24.19.5",
+    "axe-core": "^4.14.1",
     "concurrently": "^10.1.0",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
