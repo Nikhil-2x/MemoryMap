@@ -1,0 +1,11 @@
+# Optional: run MongoDB in Docker instead of `npm run db:dev`.
+services:
+  mongodb:
+    image: mongo:8
+    ports:
+      - '127.0.0.1:27017:27017'
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:

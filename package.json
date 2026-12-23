@@ -1,0 +1,47 @@
+{
+  "name": "memorymap",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal photographic memory reconstruction and visualization platform (MERN).",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": "^22.13.0 || >=24.0.0"
+  },
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c green,blue \"npm run dev -w server\" \"npm run dev -w client\"",
+    "db:dev": "tsx scripts/dev-database.ts",
+    "build": "npm run build -w client && npm run build -w server",
+    "start": "npm start -w server",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "npm run typecheck --workspaces && tsc -p scripts/tsconfig.json",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "npm run test:unit -w server && npm test -w client",
+    "test:integration": "npm run test:integration -w server",
+    "seed": "tsx scripts/seed.ts",
+    "demo:assets": "tsx scripts/generate-demo-assets.ts",
+    "verify:workflows": "tsx scripts/verify-workflows.ts",
+    "licenses": "tsx scripts/list-licenses.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "mongodb-memory-server": "^12.1.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}

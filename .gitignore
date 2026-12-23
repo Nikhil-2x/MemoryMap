@@ -1,0 +1,32 @@
+node_modules/
+dist/
+coverage/
+*.log
+*.tsbuildinfo
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Local database files and generated demo images
+.data/
+demo-assets/
+
+# Never commit personal photographs. Only documentation screenshots are allowed.
+*.jpg
+*.jpeg
+*.heic
+*.webp
+*.png
+!docs/screenshots/*.png
+
+# Local agent tooling, not part of the application
+.agents/
+.claude/
+.codex/
+.impeccable/
+skills-lock.json
+
+.DS_Store
+Thumbs.db

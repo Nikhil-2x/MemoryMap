@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "frigga.code0",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss"
+  ]
+}
