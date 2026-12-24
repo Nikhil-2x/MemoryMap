@@ -25,16 +25,17 @@ Run them on their own. They draw maps in software, and the load can make other t
 
 ## Observed results
 
-23 December 2026, Windows 11, Node.js 24.13.1.
+24 December 2026, Windows 11, Node.js 24.12.0, after the two Code0 fixes. The browser workflows were last run
+on 23 December, before those fixes, on another computer with Node.js 24.13.1.
 
-| Check                                          | Result             |
-| ---------------------------------------------- | ------------------ |
-| Lint, formatting and type checks               | Passed             |
-| Server unit tests                              | 58 passed, 4 files |
-| Client tests                                   | 26 passed, 4 files |
-| Integration tests                              | 50 passed, 3 files |
-| Production build                               | Succeeded          |
-| Browser workflows against the production build | 9 passed           |
+| Check                                          | Result                 |
+| ---------------------------------------------- | ---------------------- |
+| Lint, formatting and type checks               | Passed                 |
+| Server unit tests                              | 67 passed, 4 files     |
+| Client tests                                   | 26 passed, 4 files     |
+| Integration tests                              | 51 passed, 3 files     |
+| Production build                               | Succeeded              |
+| Browser workflows against the production build | 9 passed (23 December) |
 
 ## What is covered
 
@@ -62,19 +63,21 @@ An automated scan finds only some accessibility problems. It does not replace a 
 
 ### Clean installation
 
-The repository was cloned into an empty folder and installed with `npm ci`. Lint, types, build and all 134
+On 23 December the repository was cloned into an empty folder and installed with `npm ci`. Lint, types, build and all 134
 unit, client and integration tests passed there. The seed script and the production server also ran from a
 new `.env`. The clone used a MongoDB server that was already running.
 
 ## Bugs found during verification
 
-| Bug                                                     | Found by                      | Cause and fix                                                                                                                                                                |
-| ------------------------------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Maps were blank, with no error                          | Screenshots                   | MapLibre's stylesheet overrode the Tailwind positioning and the map had no height. The container now has an explicit size, and the screenshot script checks the map's height |
-| The search box kept its text after "Clear filters"      | Client test                   | The field was recreated before the address changed. The page now owns the text                                                                                               |
-| The demo "identical copy" was not identical             | Seed script                   | Random grain was drawn on each render. The bytes are now copied                                                                                                              |
-| WebP metadata could not be read                         | Trying the library before use | Exifr does not open WebP. Sharp now extracts the EXIF block first                                                                                                            |
-| Unnamed duplicate landmarks and a skipped heading level | axe-core                      | Labels and a heading were added                                                                                                                                              |
+| Bug                                                               | Found by                      | Cause and fix                                                                                                                                                                |
+| ----------------------------------------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Maps were blank, with no error                                    | Screenshots                   | MapLibre's stylesheet overrode the Tailwind positioning and the map had no height. The container now has an explicit size, and the screenshot script checks the map's height |
+| The search box kept its text after "Clear filters"                | Client test                   | The field was recreated before the address changed. The page now owns the text                                                                                               |
+| The demo "identical copy" was not identical                       | Seed script                   | Random grain was drawn on each render. The bytes are now copied                                                                                                              |
+| WebP metadata could not be read                                   | Trying the library before use | Exifr does not open WebP. Sharp now extracts the EXIF block first                                                                                                            |
+| Unnamed duplicate landmarks and a skipped heading level           | axe-core                      | Labels and a heading were added                                                                                                                                              |
+| GPS without N/S or E/W markers was stored in the wrong hemisphere | Code0                         | Exifr treats a missing marker as north or east. Such a position now counts as missing                                                                                        |
+| A memory could keep a photograph deleted while it was being added | Code0                         | Memories were looked up before the deletion. They are now looked up after it                                                                                                 |
 
 ## Not verified
 

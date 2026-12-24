@@ -2,7 +2,7 @@
 
 MemoryMap was built from a written specification with Claude Code, an AI coding assistant, which wrote the
 code, tests and documentation. The author remains responsible for reviewing and understanding them. Code0
-is a separate requirement, tracked in [CODE0_USAGE.md](CODE0_USAGE.md), and has not been used yet.
+was used afterwards to review the code, and wrote two bug fixes; see [CODE0_USAGE.md](CODE0_USAGE.md).
 
 ## Order of work
 
@@ -13,6 +13,7 @@ is a separate requirement, tracked in [CODE0_USAGE.md](CODE0_USAGE.md), and has 
 4. **Demo data and verification.** Generated photographs, a seed script using the real upload process,
    browser workflows and screenshots.
 5. **Documentation and CI.**
+6. **Review with Code0.** Three questions about the finished code, leading to two fixes with tests.
 
 The Git history is short, because the work was done in a few large steps. It has not been split up
 afterwards to look longer.
@@ -31,6 +32,8 @@ afterwards to look longer.
   at the result revealed it. Checking the rendered page became part of the process.
 - **Running everything at once.** Client tests timed out beside the browser workflows. The code was fine;
   the processor was overloaded. They now run separately.
+- **GPS markers and simultaneous deletion.** Code0 found that a missing N/S or E/W marker put a photograph in
+  the wrong hemisphere, and that a memory could keep a photograph deleted at the same moment. Both are fixed.
 
 ## With more time
 

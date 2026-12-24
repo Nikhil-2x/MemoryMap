@@ -155,7 +155,9 @@ viewport.
 
 **32. How was AI used?**
 Claude Code wrote the implementation from a specification. Be open about this. Say what you reviewed, tested
-and changed yourself, and describe your Code0 activities only after you have done them.
+and changed yourself. Code0 reviewed the finished code and wrote two fixes: GPS without direction markers, and
+deleting a photograph while it is added to a memory. Be ready to explain both; see
+[CODE0_USAGE.md](CODE0_USAGE.md).
 
 ## Exercises worth doing first
 

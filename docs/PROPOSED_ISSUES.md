@@ -19,3 +19,7 @@ Drafts to open once the repository is public. Fixed bugs are recorded in [TESTIN
 
 9. **Undated photographs come first in "Oldest taken" order.** MongoDB sorts missing values lowest. Decide
    whether they should always be last.
+10. **Malformed GPS minutes are accepted.** A value such as 99 minutes is converted instead of rejected. Check
+    that minutes and seconds are below 60. Found by Code0.
+11. **A memory can keep an old date or cover.** This happens if a photograph is deleted between the read and
+    the write in `syncDerivedFields`. Retry when the memory has changed in between. Found by Code0.

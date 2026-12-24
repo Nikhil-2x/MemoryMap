@@ -191,22 +191,30 @@ Bodies, responses and error codes are in [docs/API.md](docs/API.md).
 
 ## Testing
 
-| Suite                          | Command                    | Result on 23 December 2026 |
-| ------------------------------ | -------------------------- | -------------------------- |
-| Server unit                    | `npm run test:unit`        | 58 passed                  |
-| Client                         | `npm run test:unit`        | 26 passed                  |
-| API integration, real MongoDB  | `npm run test:integration` | 50 passed                  |
-| Browser workflows, running app | `npm run verify:workflows` | 9 passed                   |
+| Suite                          | Command                    | Latest result          |
+| ------------------------------ | -------------------------- | ---------------------- |
+| Server unit                    | `npm run test:unit`        | 67 passed              |
+| Client                         | `npm run test:unit`        | 26 passed              |
+| API integration, real MongoDB  | `npm run test:integration` | 51 passed              |
+| Browser workflows, running app | `npm run verify:workflows` | 9 passed (23 December) |
 
-These results are from one Windows 11 computer with Node.js 24. `npm test` runs the first three. The
+The first three results are from 24 December 2026. The browser workflows were last run on 23 December,
+before the two Code0 fixes. All ran on Windows 11 with Node.js 24. `npm test` runs the first three. The
 workflow file runs the same checks on GitHub, but has not run there yet. Coverage was not measured.
 Scope, bugs found and gaps are in [docs/TESTING.md](docs/TESTING.md).
 
 ## Code0 development experience
 
-**Incomplete: 0 of at least 3 required activities are recorded.** The assessment asks for genuine use of
-the [Code0 extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0). The author will
-record each activity in [docs/CODE0_USAGE.md](docs/CODE0_USAGE.md) after doing it.
+The [Code0 extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) was used for three
+activities. Two of them found real bugs, which Code0 then fixed with tests:
+
+| Activity                 | Outcome                                                                                          |
+| ------------------------ | ------------------------------------------------------------------------------------------------ |
+| Trace a photo upload     | Explained the path from browser to database                                                      |
+| Review metadata handling | GPS without N/S or E/W markers could be stored in the wrong hemisphere. It now counts as missing |
+| Investigate an edge case | A memory could keep a photograph deleted at the same moment. Cleanup now always runs             |
+
+Questions, screenshots, commits and what was left unchanged are in [docs/CODE0_USAGE.md](docs/CODE0_USAGE.md).
 
 ## Known limitations
 
@@ -252,8 +260,8 @@ docs/             technical documentation
 
 ## License
 
-[MIT](LICENSE), proposed and awaiting the author's confirmation. Dependencies keep their own licences.
+[MIT](LICENSE), confirmed by the author. Dependencies keep their own licences.
 
 ## Author
 
-To be added by the author before publication.
+[Nikhil-2x](https://github.com/Nikhil-2x). Source code: [Nikhil-2x/MemoryMap](https://github.com/Nikhil-2x/MemoryMap).
