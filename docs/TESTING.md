@@ -84,7 +84,6 @@ new `.env`. The clone used a MongoDB server that was already running.
 - Real photographs from phones and cameras. All test images are generated.
 - Firefox, Safari, macOS and Linux.
 - Screen readers, and manual testing by a person other than through automated workflows.
-- GitHub Actions, until the repository is published.
 - Load testing and code coverage.
 
 ## Manual checks for the author

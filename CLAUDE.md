@@ -48,5 +48,4 @@ Strict TypeScript, no `any`. Comments explain why. Conventional commits. Test im
 
 ## Status
 
-All MVP features are implemented and verified. Pending: checking that the repository is
-public, first CI run, GitHub issues and release. See `docs/ASSESSMENT_CHECKLIST.md`.
+All MVP features are implemented and verified. Pending: GitHub issues and release. See `docs/ASSESSMENT_CHECKLIST.md`.

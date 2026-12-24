@@ -1,7 +1,6 @@
 # Assessment checklist
 
-**The submission is not complete yet.** The application is finished, but the publication
-steps are pending. "Complete" means implemented and checked on the development computer.
+**The application is finished and published.** The remaining items are listed below. "Complete" means implemented and checked on the development computer.
 
 | Requirement                          | Implementation                                              | Evidence                                                                       | Status       |
 | ------------------------------------ | ----------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------ |
@@ -24,9 +23,9 @@ steps are pending. "Complete" means implemented and checked on the development c
 | Technical documentation              | README and `docs/`                                          | This folder                                                                    | Complete     |
 | Demo data                            | Generated images, guarded seed script                       | `scripts/seed.ts`                                                              | Complete     |
 | Real camera photographs              |                                                             | Only generated images were tested                                              | Not verified |
-| GitHub Actions                       | `.github/workflows/ci.yml`                                  | Has not run on GitHub                                                          | Not verified |
+| GitHub Actions                       | `.github/workflows/ci.yml`                                  | Passed on GitHub, 24 December 2026                                             | Complete     |
 | Code0: at least 3 activities         | Three done, two bugs fixed                                  | [CODE0_USAGE.md](CODE0_USAGE.md), screenshots, commits `36dc049` and `0f93282` | Complete     |
-| Public GitHub repository             |                                                             | Needs the author's approval                                                    | Pending      |
+| Public GitHub repository             | Published                                                   | [Nikhil-2x/MemoryMap](https://github.com/Nikhil-2x/MemoryMap)                  | Complete     |
 | GitHub issues                        | Drafts in [PROPOSED_ISSUES.md](PROPOSED_ISSUES.md)          | None opened                                                                    | Pending      |
 | Release `v1.0.0`                     |                                                             | After final verification                                                       | Pending      |
 | Licence                              | MIT                                                         | [LICENSE](../LICENSE), confirmed by the author                                 | Complete     |
@@ -38,6 +37,6 @@ steps are pending. "Complete" means implemented and checked on the development c
 - [ ] Read both Code0 fixes, `36dc049` and `0f93282`, and be able to explain them
 - [ ] Do the manual checks in [TESTING.md](TESTING.md)
 - [x] Confirm the licence
-- [ ] Publish the repository and check that CI passes
+- [x] Publish the repository and check that CI passes
 - [ ] Open the genuine issues and create the release
 - [ ] Read [INTERVIEW_GUIDE.md](INTERVIEW_GUIDE.md) with the code open

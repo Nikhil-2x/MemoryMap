@@ -200,7 +200,7 @@ Bodies, responses and error codes are in [docs/API.md](docs/API.md).
 
 The first three results are from 24 December 2026. The browser workflows were last run on 23 December,
 before the two Code0 fixes. All ran on Windows 11 with Node.js 24. `npm test` runs the first three. The
-workflow file runs the same checks on GitHub, but has not run there yet. Coverage was not measured.
+GitHub Actions workflow runs the same checks, and passed on 24 December 2026. Coverage was not measured.
 Scope, bugs found and gaps are in [docs/TESTING.md](docs/TESTING.md).
 
 ## Code0 development experience
