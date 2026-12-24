@@ -13,7 +13,6 @@ import type {
   UploadResultDto,
 } from '@memorymap/shared';
 import { Types, type QueryFilter } from 'mongoose';
-import { MemoryModel } from '../models/memory';
 import { PhotoModel, type Photo, type PhotoDocument } from '../models/photo';
 import { AppError, isDuplicateKeyError, notFound } from '../utils/errors';
 import { paginate } from '../utils/respond';
@@ -377,10 +376,12 @@ export async function updateMetadata(
 /**
  * Deletes the photograph first, then its references. Any reference left behind
  * by a crash is removed the next time that memory is synchronised.
+ *
+ * Memories are looked up only after the deletion. Checking beforehand would miss
+ * one that a concurrent request adds the photograph to in the meantime.
  */
 export async function deletePhoto(ownerId: string, photoId: string): Promise<void> {
-  const affected = await MemoryModel.exists({ ownerId, photoIds: photoId });
   const result = await PhotoModel.deleteOne({ _id: photoId, ownerId });
   if (result.deletedCount === 0) throw notFound('Photograph');
-  if (affected) await syncMemoriesContaining(ownerId, photoId);
+  await syncMemoriesContaining(ownerId, photoId);
 }

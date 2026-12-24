@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { PhotoModel } from '../../src/models/photo';
 import {
   API,
   buildApp,
@@ -202,6 +203,35 @@ describe('consistency after photograph changes', () => {
       startDate: null,
       endDate: null,
       coverPhotoId: null,
+    });
+  });
+
+  it('leaves no reference when a photograph is added to a memory while being deleted', async () => {
+    const agent = await signUp(app);
+    const { goa, mumbai } = await uploadTrips(agent);
+    const { id } = (await create(agent, { title: 'Mumbai', photoIds: mumbai })).body.data;
+
+    // Completes the whole addition after the delete request has started, but
+    // just before the photograph is removed. This is the order that lost the update.
+    const deleteOne = PhotoModel.deleteOne.bind(PhotoModel);
+    const spy = vi.spyOn(PhotoModel, 'deleteOne').mockImplementationOnce((async (
+      filter: Parameters<typeof deleteOne>[0],
+    ) => {
+      const added = await agent.patch(`${API}/memories/${id}`).send({ addPhotoIds: [goa[0]] });
+      expect(added.body.data).toMatchObject({ photoCount: 3, startDate: '2025-12-10' });
+      return deleteOne(filter);
+    }) as never);
+    try {
+      await agent.delete(`${API}/photos/${goa[0]}`).expect(200);
+      expect(spy).toHaveBeenCalledOnce();
+    } finally {
+      spy.mockRestore();
+    }
+
+    expect((await agent.get(`${API}/memories/${id}`).expect(200)).body.data).toMatchObject({
+      photoCount: 2,
+      startDate: '2025-12-18',
+      coverPhotoId: mumbai[0],
     });
   });
 });
