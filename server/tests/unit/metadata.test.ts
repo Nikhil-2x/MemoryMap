@@ -91,6 +91,46 @@ describe('extractMetadata', () => {
     expect(result).toMatchObject({ cameraMake: 'Demo', cameraModel: 'Camera 1' });
   });
 
+  describe('GPS direction references', () => {
+    const extractWithRefs = async (latitudeRef?: string, longitudeRef?: string) => {
+      const image = await sharp(await createTestImage())
+        .withExif({
+          IFD2: { DateTimeOriginal: '2025:12:10 14:30:00' },
+          IFD3: {
+            GPSLatitude: '15/1 30/1 0/1',
+            GPSLongitude: '73/1 45/1 0/1',
+            ...(latitudeRef && { GPSLatitudeRef: latitudeRef }),
+            ...(longitudeRef && { GPSLongitudeRef: longitudeRef }),
+          },
+        })
+        .jpeg()
+        .toBuffer();
+      return extractMetadata(await exifOf(image));
+    };
+
+    it.each([
+      ['N', 'E', 15.5, 73.75],
+      ['S', 'W', -15.5, -73.75],
+    ])('applies %s and %s', async (latitudeRef, longitudeRef, latitude, longitude) => {
+      const { coordinates } = await extractWithRefs(latitudeRef, longitudeRef);
+      expect(coordinates).toEqual({ latitude, longitude });
+    });
+
+    it.each([
+      [undefined, undefined],
+      [undefined, 'E'],
+      ['N', undefined],
+      ['X', 'E'],
+      ['N', 'X'],
+      ['E', 'N'],
+      ['s', 'w'],
+    ])('treats the location as missing for %j and %j, keeping the date', async (lat, lon) => {
+      const result = await extractWithRefs(lat, lon);
+      expect(result.coordinates).toBeNull();
+      expect(result.capture?.localDate).toBe('2025-12-10');
+    });
+  });
+
   it('returns nulls when there is no EXIF', async () => {
     const image = await createTestImage();
     expect(await extractMetadata(await exifOf(image))).toEqual({

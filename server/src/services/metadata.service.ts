@@ -70,10 +70,20 @@ function normalizeText(value: unknown): string | null {
   return text || null;
 }
 
+/**
+ * Exifr negates a coordinate only for exactly "S" or "W" and treats anything else
+ * as north or east, so without valid references the hemisphere would be a guess.
+ */
+const hasGpsReferences = (tags: Record<string, unknown>): boolean =>
+  (tags.GPSLatitudeRef === 'N' || tags.GPSLatitudeRef === 'S') &&
+  (tags.GPSLongitudeRef === 'E' || tags.GPSLongitudeRef === 'W');
+
 export function normalizeMetadata(tags: Record<string, unknown>): ExtractedMetadata {
   return {
     capture: normalizeExifDate(tags.DateTimeOriginal, tags.OffsetTimeOriginal),
-    coordinates: normalizeCoordinates(tags.latitude, tags.longitude),
+    coordinates: hasGpsReferences(tags)
+      ? normalizeCoordinates(tags.latitude, tags.longitude)
+      : null,
     cameraMake: normalizeText(tags.Make),
     cameraModel: normalizeText(tags.Model),
   };

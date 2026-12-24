@@ -32,7 +32,8 @@ timezone. Only `DateTimeOriginal` is accepted. `ModifyDate` often records an edi
 present a guess as a fact.
 
 Exifr cannot open WebP files, so Sharp isolates the EXIF block from any format and Exifr parses that
-block. Damaged EXIF counts as missing and does not fail the upload.
+block. Damaged EXIF counts as missing and does not fail the upload. So does a GPS position without valid
+N/S and E/W references, because its hemisphere would be a guess.
 
 ## Distance
 
